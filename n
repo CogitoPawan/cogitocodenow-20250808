@@ -1,0 +1,18 @@
+import pytest
+from src.services.anomaly_detection_service import detect_anomalies, get_sales_data
+
+@pytest.fixture
+def sample_sales_data():
+    return [
+        ('2023-01-01', 1000),
+        ('2023-01-08', 1500),
+        ('2023-01-15', 2000),
+        ('2023-01-22', 1200),  # anomaly
+        ('2023-01-29', 1100),
+    ]
+
+def test_detect_anomalies(sample_sales_data):
+    anomalies = detect_anomalies(sample_sales_data)
+    assert len(anomalies) == 1
+    assert anomalies[0]['date'] == '2023-01-22'
+    assert anomalies[0]['sales'] == 1200

@@ -1,0 +1,1 @@
+Remember to follow best practices during real implementation and adapt sections of this template based on specific deployment and infrastructure detail.
